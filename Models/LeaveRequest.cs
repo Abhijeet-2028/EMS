@@ -56,7 +56,6 @@ namespace EmployeeManagementSystem.Models
         [Column("APPROVED_BY")]
         public int? ApprovedBy { get; set; }
 
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         [Display(Name = "Applied On")]
         [Column("APPLIED_ON")]
         public DateTime AppliedOn { get; set; }

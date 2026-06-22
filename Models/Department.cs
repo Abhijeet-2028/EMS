@@ -23,7 +23,6 @@ namespace EmployeeManagementSystem.Models
         [Column("DEPT_HEAD")]
         public int? DeptHead { get; set; }
 
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         [Column("CREATED_AT")]
         public DateTime CreatedAt { get; set; }
 

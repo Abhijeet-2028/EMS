@@ -79,7 +79,6 @@ namespace EmployeeManagementSystem.Models
         [Column("STATUS")]
         public string Status { get; set; }
 
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         [Column("CREATED_AT")]
         public DateTime CreatedAt { get; set; }
 

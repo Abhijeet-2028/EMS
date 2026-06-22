@@ -48,24 +48,20 @@ namespace EmployeeManagementSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                using (var transaction = _context.Database.BeginTransaction())
+                var existing = await _context.Attendances.FirstOrDefaultAsync(a => a.EmpId == attendance.EmpId && a.AttendanceDate == attendance.AttendanceDate);
+                if (existing == null)
                 {
-                    var existing = await _context.Attendances.FirstOrDefaultAsync(a => a.EmpId == attendance.EmpId && a.AttendanceDate == attendance.AttendanceDate);
-                    if (existing == null)
-                    {
-                        _context.Attendances.Add(attendance);
-                    }
-                    else
-                    {
-                        existing.CheckIn = attendance.CheckIn;
-                        existing.CheckOut = attendance.CheckOut;
-                        existing.Status = attendance.Status;
-                        existing.Remarks = attendance.Remarks;
-                    }
-
-                    await _context.SaveChangesAsync();
-                    transaction.Commit();
+                    _context.Attendances.Add(attendance);
                 }
+                else
+                {
+                    existing.CheckIn = attendance.CheckIn;
+                    existing.CheckOut = attendance.CheckOut;
+                    existing.Status = attendance.Status;
+                    existing.Remarks = attendance.Remarks;
+                }
+
+                await _context.SaveChangesAsync();
             }
 
             return RedirectToAction(nameof(Index), new { fromDate = attendance.AttendanceDate, toDate = attendance.AttendanceDate });

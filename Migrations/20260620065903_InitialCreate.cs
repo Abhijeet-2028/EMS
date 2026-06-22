@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Oracle.EntityFrameworkCore.Metadata;
 
 namespace EmployeeManagementSystem.Migrations
 {
@@ -13,7 +12,7 @@ namespace EmployeeManagementSystem.Migrations
                 columns: table => new
                 {
                     DESIG_ID = table.Column<int>(nullable: false)
-                        .Annotation("Oracle:ValueGenerationStrategy", OracleValueGenerationStrategy.IdentityColumn),
+                        .Annotation("Oracle:ValueGenerationStrategy", "IdentityColumn"),
                     DESIG_NAME = table.Column<string>(maxLength: 150, nullable: false),
                     DEPT_ID = table.Column<int>(nullable: false),
                     CREATED_AT = table.Column<DateTime>(nullable: false)
@@ -28,7 +27,7 @@ namespace EmployeeManagementSystem.Migrations
                 columns: table => new
                 {
                     EMP_ID = table.Column<int>(nullable: false)
-                        .Annotation("Oracle:ValueGenerationStrategy", OracleValueGenerationStrategy.IdentityColumn),
+                        .Annotation("Oracle:ValueGenerationStrategy", "IdentityColumn"),
                     FIRST_NAME = table.Column<string>(maxLength: 100, nullable: false),
                     LAST_NAME = table.Column<string>(maxLength: 100, nullable: false),
                     EMAIL = table.Column<string>(maxLength: 150, nullable: false),
@@ -60,7 +59,7 @@ namespace EmployeeManagementSystem.Migrations
                 columns: table => new
                 {
                     ATTENDANCE_ID = table.Column<int>(nullable: false)
-                        .Annotation("Oracle:ValueGenerationStrategy", OracleValueGenerationStrategy.IdentityColumn),
+                        .Annotation("Oracle:ValueGenerationStrategy", "IdentityColumn"),
                     EMP_ID = table.Column<int>(nullable: false),
                     ATTENDANCE_DATE = table.Column<DateTime>(nullable: false),
                     CHECK_IN = table.Column<DateTime>(nullable: true),
@@ -84,7 +83,7 @@ namespace EmployeeManagementSystem.Migrations
                 columns: table => new
                 {
                     DEPT_ID = table.Column<int>(nullable: false)
-                        .Annotation("Oracle:ValueGenerationStrategy", OracleValueGenerationStrategy.IdentityColumn),
+                        .Annotation("Oracle:ValueGenerationStrategy", "IdentityColumn"),
                     DEPT_NAME = table.Column<string>(maxLength: 150, nullable: false),
                     DEPT_HEAD = table.Column<int>(nullable: true),
                     CREATED_AT = table.Column<DateTime>(nullable: false)
@@ -105,7 +104,7 @@ namespace EmployeeManagementSystem.Migrations
                 columns: table => new
                 {
                     LEAVE_ID = table.Column<int>(nullable: false)
-                        .Annotation("Oracle:ValueGenerationStrategy", OracleValueGenerationStrategy.IdentityColumn),
+                        .Annotation("Oracle:ValueGenerationStrategy", "IdentityColumn"),
                     EMP_ID = table.Column<int>(nullable: false),
                     LEAVE_TYPE = table.Column<string>(maxLength: 50, nullable: false),
                     FROM_DATE = table.Column<DateTime>(nullable: false),
@@ -138,7 +137,7 @@ namespace EmployeeManagementSystem.Migrations
                 columns: table => new
                 {
                     USER_ID = table.Column<int>(nullable: false)
-                        .Annotation("Oracle:ValueGenerationStrategy", OracleValueGenerationStrategy.IdentityColumn),
+                        .Annotation("Oracle:ValueGenerationStrategy", "IdentityColumn"),
                     EMP_ID = table.Column<int>(nullable: false),
                     USERNAME = table.Column<string>(maxLength: 100, nullable: false),
                     PASSWORD_HASH = table.Column<string>(maxLength: 256, nullable: false),

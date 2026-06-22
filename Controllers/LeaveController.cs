@@ -52,14 +52,10 @@ namespace EmployeeManagementSystem.Controllers
 
             if (ModelState.IsValid)
             {
-                using (var transaction = _context.Database.BeginTransaction())
-                {
-                    leaveRequest.EmpId = GetCurrentEmployeeId();
-                    leaveRequest.Status = "Pending";
-                    _context.Add(leaveRequest);
-                    await _context.SaveChangesAsync();
-                    transaction.Commit();
-                }
+                leaveRequest.EmpId = GetCurrentEmployeeId();
+                leaveRequest.Status = "Pending";
+                _context.Add(leaveRequest);
+                await _context.SaveChangesAsync();
 
                 TempData["Message"] = "Leave request submitted.";
                 return RedirectToAction(nameof(MyLeaves));
@@ -102,19 +98,15 @@ namespace EmployeeManagementSystem.Controllers
 
         private async Task<IActionResult> ChangeStatus(int id, string status)
         {
-            using (var transaction = _context.Database.BeginTransaction())
+            var leave = await _context.LeaveRequests.FindAsync(id);
+            if (leave == null)
             {
-                var leave = await _context.LeaveRequests.FindAsync(id);
-                if (leave == null)
-                {
-                    return NotFound();
-                }
-
-                leave.Status = status;
-                leave.ApprovedBy = GetCurrentEmployeeId();
-                await _context.SaveChangesAsync();
-                transaction.Commit();
+                return NotFound();
             }
+
+            leave.Status = status;
+            leave.ApprovedBy = GetCurrentEmployeeId();
+            await _context.SaveChangesAsync();
 
             TempData["Message"] = "Leave request " + status.ToLowerInvariant() + ".";
             return RedirectToAction(nameof(Index));

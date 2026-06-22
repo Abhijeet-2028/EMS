@@ -26,10 +26,7 @@ namespace EmployeeManagementSystem.Controllers
             ViewData["NameSortParm"] = string.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
             ViewData["DeptSortParm"] = sortOrder == "dept" ? "dept_desc" : "dept";
 
-            var employees = _context.Employees
-                .Include(e => e.Department)
-                .Include(e => e.Designation)
-                .AsQueryable();
+            var employees = _context.Employees.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(searchString))
             {
@@ -58,7 +55,12 @@ namespace EmployeeManagementSystem.Controllers
             var count = await employees.CountAsync();
             var model = new EmployeeIndexViewModel
             {
-                Employees = await employees.Skip((pageNumber - 1) * PageSize).Take(PageSize).ToListAsync(),
+                Employees = await employees
+                    .Include(e => e.Department)
+                    .Include(e => e.Designation)
+                    .Skip((pageNumber - 1) * PageSize)
+                    .Take(PageSize)
+                    .ToListAsync(),
                 SearchString = searchString,
                 SortOrder = sortOrder,
                 PageNumber = pageNumber,
@@ -100,12 +102,8 @@ namespace EmployeeManagementSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                using (var transaction = _context.Database.BeginTransaction())
-                {
-                    _context.Add(employee);
-                    await _context.SaveChangesAsync();
-                    transaction.Commit();
-                }
+                _context.Add(employee);
+                await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
             }
@@ -144,14 +142,10 @@ namespace EmployeeManagementSystem.Controllers
             {
                 try
                 {
-                    using (var transaction = _context.Database.BeginTransaction())
-                    {
-                        employee.UpdatedAt = DateTime.Now;
-                        _context.Update(employee);
-                        _context.Entry(employee).Property(e => e.CreatedAt).IsModified = false;
-                        await _context.SaveChangesAsync();
-                        transaction.Commit();
-                    }
+                    employee.UpdatedAt = DateTime.Now;
+                    _context.Update(employee);
+                    _context.Entry(employee).Property(e => e.CreatedAt).IsModified = false;
+                    await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -202,13 +196,9 @@ namespace EmployeeManagementSystem.Controllers
                 return NotFound();
             }
 
-            using (var transaction = _context.Database.BeginTransaction())
-            {
-                employee.Status = "Inactive";
-                employee.UpdatedAt = DateTime.Now;
-                await _context.SaveChangesAsync();
-                transaction.Commit();
-            }
+            employee.Status = "Inactive";
+            employee.UpdatedAt = DateTime.Now;
+            await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
         }

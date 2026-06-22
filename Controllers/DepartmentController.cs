@@ -51,12 +51,8 @@ namespace EmployeeManagementSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                using (var transaction = _context.Database.BeginTransaction())
-                {
-                    _context.Add(department);
-                    await _context.SaveChangesAsync();
-                    transaction.Commit();
-                }
+                _context.Add(department);
+                await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
             }
@@ -93,13 +89,9 @@ namespace EmployeeManagementSystem.Controllers
 
             if (ModelState.IsValid)
             {
-                using (var transaction = _context.Database.BeginTransaction())
-                {
-                    _context.Update(department);
-                    _context.Entry(department).Property(d => d.CreatedAt).IsModified = false;
-                    await _context.SaveChangesAsync();
-                    transaction.Commit();
-                }
+                _context.Update(department);
+                _context.Entry(department).Property(d => d.CreatedAt).IsModified = false;
+                await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
             }
@@ -135,15 +127,11 @@ namespace EmployeeManagementSystem.Controllers
                 return View(department);
             }
 
-            using (var transaction = _context.Database.BeginTransaction())
+            var departmentToDelete = await _context.Departments.FindAsync(id);
+            if (departmentToDelete != null)
             {
-                var department = await _context.Departments.FindAsync(id);
-                if (department != null)
-                {
-                    _context.Departments.Remove(department);
-                    await _context.SaveChangesAsync();
-                }
-                transaction.Commit();
+                _context.Departments.Remove(departmentToDelete);
+                await _context.SaveChangesAsync();
             }
 
             return RedirectToAction(nameof(Index));
