@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Employee Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="ems-shell">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <aside class="ems-sidebar">
+                <div class="ems-brand">EMS</div>
+                <nav class="ems-nav">
+                    <a asp-controller="Home" asp-action="Index">Dashboard</a>
+                    @if (User.IsInRole("Admin") || User.IsInRole("HR Manager"))
+                    {
+                        <a asp-controller="Employee" asp-action="Index">Employees</a>
+                        <a asp-controller="Attendance" asp-action="Index">Attendance</a>
+                        <a asp-controller="Leave" asp-action="Index">Leave Requests</a>
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Department" asp-action="Index">Departments</a>
+                        <a asp-controller="Designation" asp-action="Index">Designations</a>
+                    }
+                    <a asp-controller="Attendance" asp-action="MyAttendance">My Attendance</a>
+                    <a asp-controller="Attendance" asp-action="MonthlySummary">Monthly Summary</a>
+                    <a asp-controller="Leave" asp-action="Apply">Apply Leave</a>
+                    <a asp-controller="Leave" asp-action="MyLeaves">My Leaves</a>
+                </nav>
+            </aside>
+        }
+        <main class="ems-main">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <header class="ems-topbar">
+                    <span>@User.FindFirst("EmployeeName")?.Value</span>
+                    <span>@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-link">Logout</button>
+                    </form>
+                </header>
+            }
+            <section class="ems-content">
+                @if (TempData["Message"] != null)
+                {
+                    <div class="alert alert-info">@TempData["Message"]</div>
+                }
+                @RenderBody()
+            </section>
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

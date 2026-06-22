@@ -1,0 +1,68 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Attendance>
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<h1>Attendance</h1>
+<form asp-action="Index" method="get" class="filter-bar">
+    <input type="date" name="fromDate" value="@ViewData["FromDate"]" class="form-control" />
+    <input type="date" name="toDate" value="@ViewData["ToDate"]" class="form-control" />
+    <button type="submit" class="btn btn-default">Filter</button>
+</form>
+
+<h2>Mark Attendance</h2>
+<form asp-action="Mark" method="post" class="ems-form">
+    @Html.AntiForgeryToken()
+    <div class="form-row">
+        <div class="form-group">
+            <label>Employee</label>
+            <select name="EmpId" asp-items="ViewBag.EmpId" class="form-control"></select>
+        </div>
+        <div class="form-group">
+            <label>Attendance Date</label>
+            <input type="date" name="AttendanceDate" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Status</label>
+            <select name="Status" class="form-control">
+                <option>Present</option>
+                <option>Absent</option>
+                <option>Half-Day</option>
+                <option>Leave</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>Check In</label>
+            <input type="datetime-local" name="CheckIn" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Check Out</label>
+            <input type="datetime-local" name="CheckOut" class="form-control" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Remarks</label>
+        <input type="text" name="Remarks" class="form-control" maxlength="300" />
+    </div>
+    <button type="submit" class="btn btn-primary">Save Attendance</button>
+</form>
+
+<h2>Records</h2>
+<table class="table table-striped">
+    <thead><tr><th>Date</th><th>Employee</th><th>Status</th><th>Check In</th><th>Check Out</th><th>Remarks</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.AttendanceDate.ToString("dd-MMM-yyyy")</td>
+            <td>@item.Employee.FullName</td>
+            <td>@item.Status</td>
+            <td>@(item.CheckIn.HasValue ? item.CheckIn.Value.ToString("g") : "")</td>
+            <td>@(item.CheckOut.HasValue ? item.CheckOut.Value.ToString("g") : "")</td>
+            <td>@item.Remarks</td>
+        </tr>
+    }
+    </tbody>
+</table>

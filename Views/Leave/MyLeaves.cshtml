@@ -1,0 +1,27 @@
+@model IEnumerable<EmployeeManagementSystem.Models.LeaveRequest>
+@{
+    ViewData["Title"] = "My Leaves";
+}
+
+<h1>My Leaves</h1>
+<div class="metric-grid">
+    <div class="metric-card"><span>Sick Balance</span><strong>@ViewData["SickBalance"]</strong></div>
+    <div class="metric-card"><span>Casual Balance</span><strong>@ViewData["CasualBalance"]</strong></div>
+    <div class="metric-card"><span>Earned Balance</span><strong>@ViewData["EarnedBalance"]</strong></div>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Reviewed By</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.LeaveType</td>
+            <td>@item.FromDate.ToString("dd-MMM-yyyy")</td>
+            <td>@item.ToDate.ToString("dd-MMM-yyyy")</td>
+            <td>@item.TotalDays</td>
+            <td>@item.Status</td>
+            <td>@(item.ApprovedByEmployee != null ? item.ApprovedByEmployee.FullName : "")</td>
+        </tr>
+    }
+    </tbody>
+</table>

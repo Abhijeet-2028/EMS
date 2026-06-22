@@ -1,0 +1,12 @@
+@model EmployeeManagementSystem.Models.Department
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<h1>Department Details</h1>
+<dl class="dl-horizontal">
+    <dt>Name</dt><dd>@Model.DeptName</dd>
+    <dt>Head</dt><dd>@(Model.Head != null ? Model.Head.FullName : "")</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.DeptId" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-default">Back</a>

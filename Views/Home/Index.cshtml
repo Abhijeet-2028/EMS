@@ -1,0 +1,48 @@
+@model EmployeeManagementSystem.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+<div class="metric-grid">
+    <div class="metric-card"><span>Total Employees</span><strong>@Model.TotalEmployees</strong></div>
+    <div class="metric-card"><span>Active Employees</span><strong>@Model.ActiveEmployees</strong></div>
+    <div class="metric-card"><span>Departments</span><strong>@Model.DepartmentCount</strong></div>
+    <div class="metric-card"><span>Pending Leave</span><strong>@Model.PendingLeaveRequests</strong></div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>Pending Leave Requests</h2>
+        <table class="table table-striped">
+            <thead><tr><th>Employee</th><th>Type</th><th>Days</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var leave in Model.RecentPendingLeaves)
+            {
+                <tr>
+                    <td>@leave.Employee.FullName</td>
+                    <td>@leave.LeaveType</td>
+                    <td>@leave.TotalDays</td>
+                    <td>@leave.Status</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-6">
+        <h2>Today Attendance</h2>
+        <table class="table table-striped">
+            <thead><tr><th>Employee</th><th>Status</th><th>Check In</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.TodayAttendance)
+            {
+                <tr>
+                    <td>@item.Employee.FullName</td>
+                    <td>@item.Status</td>
+                    <td>@(item.CheckIn.HasValue ? item.CheckIn.Value.ToString("g") : "")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

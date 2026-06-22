@@ -1,0 +1,14 @@
+@model EmployeeManagementSystem.Models.Employee
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<h1>Delete Employee</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<p>This will mark @Model.FullName as Inactive.</p>
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="EmpId" />
+    <button type="submit" class="btn btn-danger">Confirm</button>
+    <a asp-action="Index" class="btn btn-default">Cancel</a>
+</form>

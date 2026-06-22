@@ -1,0 +1,14 @@
+@model EmployeeManagementSystem.Models.Department
+@{
+    ViewData["Title"] = "Delete Department";
+}
+
+<h1>Delete Department</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<p>Delete @Model.DeptName?</p>
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="DeptId" />
+    <button type="submit" class="btn btn-danger">Confirm</button>
+    <a asp-action="Index" class="btn btn-default">Cancel</a>
+</form>

@@ -1,0 +1,28 @@
+@model IEnumerable<EmployeeManagementSystem.ViewModels.AttendanceSummaryViewModel>
+@{
+    ViewData["Title"] = "Monthly Attendance Summary";
+}
+
+<h1>Monthly Attendance Summary</h1>
+<form asp-action="MonthlySummary" method="get" class="filter-bar">
+    <input type="number" name="year" value="@DateTime.Today.Year" class="form-control" />
+    <input type="number" name="month" value="@DateTime.Today.Month" min="1" max="12" class="form-control" />
+    <button type="submit" class="btn btn-default">View</button>
+</form>
+
+<table class="table table-striped">
+    <thead><tr><th>Employee</th><th>Month</th><th>Present</th><th>Absent</th><th>Half-Day</th><th>Leave</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.EmployeeName</td>
+            <td>@item.Month/@item.Year</td>
+            <td>@item.PresentDays</td>
+            <td>@item.AbsentDays</td>
+            <td>@item.HalfDays</td>
+            <td>@item.LeaveDays</td>
+        </tr>
+    }
+    </tbody>
+</table>

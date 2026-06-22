@@ -1,0 +1,14 @@
+@model EmployeeManagementSystem.Models.Designation
+@{
+    ViewData["Title"] = "Delete Designation";
+}
+
+<h1>Delete Designation</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<p>Delete @Model.DesigName?</p>
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="DesigId" />
+    <button type="submit" class="btn btn-danger">Confirm</button>
+    <a asp-action="Index" class="btn btn-default">Cancel</a>
+</form>

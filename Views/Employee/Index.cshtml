@@ -1,0 +1,56 @@
+@model EmployeeManagementSystem.ViewModels.EmployeeIndexViewModel
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<h1>Employees</h1>
+<form asp-action="Index" method="get" class="filter-bar">
+    <input type="text" name="searchString" value="@Model.SearchString" class="form-control" placeholder="Search name or email" />
+    <button type="submit" class="btn btn-default">Search</button>
+    <a asp-action="Create" class="btn btn-primary">Add Employee</a>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th><a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-searchString="@Model.SearchString">Name</a></th>
+            <th>Email</th>
+            <th><a asp-action="Index" asp-route-sortOrder="@ViewData["DeptSortParm"]" asp-route-searchString="@Model.SearchString">Department</a></th>
+            <th>Designation</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Employees)
+    {
+        <tr>
+            <td>@item.FullName</td>
+            <td>@item.Email</td>
+            <td>@item.Department?.DeptName</td>
+            <td>@item.Designation?.DesigName</td>
+            <td>@item.Status</td>
+            <td class="table-actions">
+                <a asp-action="Details" asp-route-id="@item.EmpId">Details</a>
+                <a asp-action="Edit" asp-route-id="@item.EmpId">Edit</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Delete" asp-route-id="@item.EmpId">Delete</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<div class="pager">
+    @if (Model.HasPreviousPage)
+    {
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-searchString="@Model.SearchString" asp-route-sortOrder="@Model.SortOrder" class="btn btn-default">Previous</a>
+    }
+    <span>Page @Model.PageNumber of @Model.TotalPages</span>
+    @if (Model.HasNextPage)
+    {
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-searchString="@Model.SearchString" asp-route-sortOrder="@Model.SortOrder" class="btn btn-default">Next</a>
+    }
+</div>

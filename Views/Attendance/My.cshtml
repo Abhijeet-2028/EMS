@@ -1,0 +1,21 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Attendance>
+@{
+    ViewData["Title"] = "My Attendance";
+}
+
+<h1>My Attendance</h1>
+<table class="table table-striped">
+    <thead><tr><th>Date</th><th>Status</th><th>Check In</th><th>Check Out</th><th>Remarks</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.AttendanceDate.ToString("dd-MMM-yyyy")</td>
+            <td>@item.Status</td>
+            <td>@(item.CheckIn.HasValue ? item.CheckIn.Value.ToString("g") : "")</td>
+            <td>@(item.CheckOut.HasValue ? item.CheckOut.Value.ToString("g") : "")</td>
+            <td>@item.Remarks</td>
+        </tr>
+    }
+    </tbody>
+</table>

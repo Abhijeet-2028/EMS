@@ -1,0 +1,28 @@
+@model EmployeeManagementSystem.Models.Designation
+@{
+    ViewData["Title"] = "Edit Designation";
+}
+
+<h1>Edit Designation</h1>
+<form asp-action="Edit" method="post" class="ems-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="DesigId" />
+    <input type="hidden" asp-for="CreatedAt" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="DesigName"></label>
+        <input asp-for="DesigName" class="form-control" />
+        <span asp-validation-for="DesigName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DeptId"></label>
+        <select asp-for="DeptId" asp-items="ViewBag.DeptId" class="form-control"></select>
+        <span asp-validation-for="DeptId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-default">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

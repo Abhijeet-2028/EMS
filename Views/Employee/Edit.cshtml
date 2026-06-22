@@ -1,0 +1,11 @@
+@model EmployeeManagementSystem.Models.Employee
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<h1>Edit Employee</h1>
+<partial name="_EmployeeForm" model="Model" />
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

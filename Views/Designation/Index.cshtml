@@ -1,0 +1,23 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Designation>
+@{
+    ViewData["Title"] = "Designations";
+}
+
+<h1>Designations</h1>
+<p><a asp-action="Create" class="btn btn-primary">Add Designation</a></p>
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Department</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.DesigName</td>
+            <td>@(item.Department != null ? item.Department.DeptName : "")</td>
+            <td class="table-actions">
+                <a asp-action="Edit" asp-route-id="@item.DesigId">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.DesigId">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
